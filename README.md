@@ -1,36 +1,34 @@
 # موقع حجامة الغردقة — Hurghada Hijama
 
-## إيه ده
-موقع ثابت (static) بالكامل، من غير قاعدة بيانات ومن غير أي framework أو build step.
-ست لغات: إنجليزي (الأساس)، عربي، ألماني، روسي، بولندي، فرنسي.
-مستضاف مجانًا على Cloudflare Pages، والعنوان: https://hurghada-hijama.pages.dev/
+## نظرة عامة
+موقع ثابت (Static) بالكامل بسبع لغات:
+- الإنجليزية (الأساس): `index.html`
+- العربية (RTL): `ar/index.html`
+- الألمانية: `de/index.html`
+- الروسية: `ru/index.html`
+- البولندية: `pl/index.html`
+- الفرنسية: `fr/index.html`
+- الإيطالية: `it/index.html`
 
-## شكل الملفات
-- `index.html` — النسخة الإنجليزية (الأساس)
-- `ar/index.html`, `de/index.html`, `ru/index.html`, `pl/index.html`, `fr/index.html` — نفس الصفحة بكل لغة
-- `assets/site.css` — كل التصميم في ملف واحد (متغيرات الألوان والمسافات في الأول)
-- `assets/video.js` — مشغل يوتيوب بيتحمّل بس لما الزائر يدوس تشغيل
-- `assets/*.webp` — الصور (الهيرو، صور الخدمات، البوسترات، اللوجو)
-- `assets/site-lockup.webp` — اللوجو (وردمارك عربي فوق لاتيني)
-- `assets/favicon-32.png`, `assets/apple-touch-icon.png`, `assets/og-image.png`
+الرابط المباشر: https://hurghada-hijama.pages.dev/
+مستودع GitHub: https://github.com/olevar2/hurghada-hijama
 
-## قواعد لازم تتلتزم
-1. أي تعديل في النص بيتعمل في **الست ملفات**، مش في الإنجليزي بس.
-2. كل صفحة فيها `hreflang` للست لغات — متتشالش ولا تتغير.
-3. ممنوع أي ادعاء إن الحجامة بتشفي مرض. الصفحة كلها مكتوبة بلغة «ده اللي البحث بيقوله» وفيه تنبيه طبي. متكسرش القاعدة دي.
-4. رقم التواصل `+201142499399` مكتوب جوّه كل صفحة في زر واتساب (`wa.me`) وزر اتصال (`tel:`). لو الرقم اتغير يتغير في الست صفحات.
-5. الصور الحالية صور توضيحية من Pexels وWikimedia، وأسماؤها مكتوبة في الفوتر. أي صورة جديدة لازم يكون مصدرها مذكور.
+## الملفات الأساسية
+- `assets/site.css` — نظام التصميم الكامل (متغيرات الألوان والمسافات والخطوط والنافذة الشفافة في `:root`).
+- `assets/video.js` — ملف JavaScript الوحيد (حركة الهيدر، إغلاق القوائم، إظهار العناصر عند التمرير، والنافذة الشفافة لاختيار اللغة).
+- `assets/hero-1.webp` إلى `assets/hero-7.webp` — سبع صور رئيسية تتحرك تلقائيًا كل 3 ثوانٍ.
+- `assets/svc-hijama.webp`، `svc-spine.webp`، `svc-massage.webp`، `svc-leech.webp`، `svc-fasd.webp` — صور الخدمات الخمس.
+- `assets/hero-cups.webp` — صورة قسم أفضل الأوقات.
+- `assets/flag-*.svg` — أعلام اللغات السبع (`en`, `ar`, `de`, `ru`, `pl`, `fr`, `it`).
+- `assets/site-lockup.webp`، `og-image.png`، `apple-touch-icon.png`، `favicon-32.png` — الهوية البصرية.
+
+## قواعد ثابتة
+1. أي تعديل نصي يُطبّق على **السبع صفحات** عبر `build_site.mjs` أو بتحديث متسق لجميع اللغات.
+2. وسوم `hreflang` للسبع لغات + `x-default` ووسوم `canonical` موجودة في كل صفحة.
+3. رقم التواصل `+201142499399` في جميع أزرار الواتساب والاتصال والزر العائم.
+4. التصميم والألوان كلها داخل متغيرات `:root` في `assets/site.css`.
 
 ## النشر
-Cloudflare Pages — رفع مباشر للمجلد:
 ```
 npx wrangler pages deploy . --project-name hurghada-hijama
 ```
-أو من لوحة Cloudflare: Workers & Pages → المشروع → Create deployment → ارفع المجلد.
-
-## ناقص (بيتضاف لما يتوفر)
-- الشهادات والتراخيص بالاسم والسنة (فيه أماكن مخفية جاهزة).
-- فيديوهات صاحب المكان بالعناوين.
-- اسم الممارس يظهر ولا لأ.
-- صورة الفصد: حاليًا رسمة تاريخية من Wikimedia.
-- صفحة فيسبوك مربوطة بالموقع.

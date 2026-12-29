@@ -1,26 +1,56 @@
 'use strict';
-for (const button of document.querySelectorAll('button[data-video]')) {
-  button.addEventListener('click', () => {
-    const {video, start, end, title} = button.dataset;
-    if (!/^[A-Za-z0-9_-]{11}$/.test(video)) return;
-    const url = new URL(`/embed/${video}`, 'https://www.youtube-nocookie.com');
-    url.searchParams.set('autoplay', '1');
-    url.searchParams.set('playsinline', '1');
-    url.searchParams.set('rel', '0');
-    if (Number(start) > 0) url.searchParams.set('start', String(Number(start)));
-    if (Number(end) > Number(start)) url.searchParams.set('end', String(Number(end)));
-    const player = document.createElement('iframe');
-    player.title = title;
-    player.src = url.href;
-    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    player.allowFullscreen = true;
-    player.referrerPolicy = 'strict-origin-when-cross-origin';
-    button.replaceWith(player);
-    player.focus({preventScroll:true});
-  }, {once:true});
-}
 
 (() => {
+  const root = document.documentElement;
+  root.classList.add('js-ready');
+
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Sticky header scroll shadow */
+  const head = document.querySelector('.head');
+  if (head) {
+    const syncHead = () => head.classList.toggle('is-scrolled', window.scrollY > 14);
+    syncHead();
+    window.addEventListener('scroll', syncHead, { passive: true });
+  }
+
+  /* 2. Close language dropdown on outside click or Escape */
+  const langDetails = document.querySelector('details.language');
+  if (langDetails) {
+    document.addEventListener('click', (e) => {
+      if (langDetails.open && !langDetails.contains(e.target)) {
+        langDetails.open = false;
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && langDetails.open) {
+        langDetails.open = false;
+      }
+    });
+  }
+
+  /* 3. Scroll reveal observer */
+  const revealEls = document.querySelectorAll('.reveal');
+  if (revealEls.length > 0) {
+    if (reduced || !('IntersectionObserver' in window)) {
+      for (const el of revealEls) el.classList.add('is-visible');
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+      );
+      for (const el of revealEls) io.observe(el);
+    }
+  }
+
+  /* 4. Language persistence and translucent entry gate */
   const KEY = 'hh_lang';
   const getLang = () => {
     try { return sessionStorage.getItem(KEY); } catch { return null; }
@@ -38,32 +68,31 @@ for (const button of document.querySelectorAll('button[data-video]')) {
 
   const gate = document.getElementById('lang-gate');
   if (!gate) {
-    if (!getLang()) setLang(document.documentElement.lang || 'en');
+    if (!getLang()) setLang(root.lang || 'en');
     return;
   }
 
-  if (getLang() || window.location.hash) return;
-
   const panel = gate.querySelector('.lang-gate-panel');
   const closeBtn = gate.querySelector('.lang-gate-close');
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  gate.hidden = false;
-  document.documentElement.classList.add('gate-open');
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      gate.classList.add('is-open');
-      if (panel) panel.focus({preventScroll:true});
-    });
-  });
-
   let closing = false;
+
+  const openGate = () => {
+    gate.hidden = false;
+    root.classList.add('gate-open');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        gate.classList.add('is-open');
+        if (panel) panel.focus({ preventScroll: true });
+      });
+    });
+  };
+
   const dismissGate = (thenUrl) => {
     if (closing) return;
     closing = true;
     gate.classList.remove('is-open');
     gate.classList.add('is-closing');
-    const delay = reduced ? 0 : (thenUrl ? 160 : 220);
+    const delay = reduced ? 0 : (thenUrl ? 170 : 220);
     window.setTimeout(() => {
       if (thenUrl) {
         window.location.href = thenUrl;
@@ -71,10 +100,14 @@ for (const button of document.querySelectorAll('button[data-video]')) {
       }
       gate.hidden = true;
       gate.classList.remove('is-closing');
-      document.documentElement.classList.remove('gate-open');
+      root.classList.remove('gate-open');
       closing = false;
     }, delay);
   };
+
+  if (!getLang() && !window.location.hash) {
+    openGate();
+  }
 
   for (const card of gate.querySelectorAll('[data-choose-lang]')) {
     card.addEventListener('click', (e) => {
