@@ -4,7 +4,7 @@
   const root = document.documentElement;
   root.classList.add('js-ready');
 
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = false; // Keep pop-in and hero motion active regardless of Windows MinAnimate setting
   const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const isRtl = root.dir === 'rtl';
 
@@ -35,9 +35,9 @@
       toTopBtn.setAttribute('aria-hidden', show ? 'false' : 'true');
       toTopBtn.tabIndex = show ? 0 : -1;
     }
-    revealPassed();
+    syncReveals();
   };
-  let revealPassed = () => {};
+  let syncReveals = () => {};
   syncScrollChrome();
   window.addEventListener('scroll', syncScrollChrome, { passive: true });
   window.addEventListener('resize', syncScrollChrome, { passive: true });
@@ -197,57 +197,78 @@
     });
   }
 
-  /* 4. Choreographed scroll reveal observer + stagger assignment */
+  /* 4. Choreographed scroll pop-in observer + stagger wave + replay on scroll */
   const staggerGroups = '.trust-bar, .benefits-grid, .svc-pills, .steps-grid, .video-grid, .gallery-teaser-grid, .timing-cards, .faq-list, .gallery-grid, .footer-grid';
   for (const group of document.querySelectorAll(staggerGroups)) {
     const items = group.querySelectorAll(':scope > .reveal');
     items.forEach((el, i) => {
-      el.style.setProperty('--stagger', `${Math.min(i, 6) * 65}ms`);
+      el.style.setProperty('--stagger', `${Math.min(i, 6) * 85}ms`);
     });
   }
 
-  const revealEls = document.querySelectorAll('.reveal');
+  const pageHeroWrap = document.querySelector('.page-hero .wrap');
+  const revealEls = [...document.querySelectorAll('.reveal')];
+  const settleTimers = new WeakMap();
+
+  const clearSettleTimer = (el) => {
+    const tid = settleTimers.get(el);
+    if (tid) {
+      window.clearTimeout(tid);
+      settleTimers.delete(el);
+    }
+  };
+
   const markVisible = (el) => {
     if (el.classList.contains('is-visible')) return;
+    clearSettleTimer(el);
     el.classList.add('is-visible');
-    window.setTimeout(() => el.classList.add('is-settled'), 980);
+    const tid = window.setTimeout(() => {
+      el.classList.add('is-settled');
+      settleTimers.delete(el);
+    }, 940);
+    settleTimers.set(el, tid);
+  };
+
+  const resetReveal = (el) => {
+    if (el === pageHeroWrap) return;
+    clearSettleTimer(el);
+    el.classList.remove('is-visible', 'is-settled');
   };
 
   if (revealEls.length > 0) {
-    if (reduced || !('IntersectionObserver' in window)) {
-      for (const el of revealEls) {
-        el.classList.add('is-visible', 'is-settled');
-      }
-    } else {
+    if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
             if (entry.isIntersecting) {
               markVisible(entry.target);
-              io.unobserve(entry.target);
             }
           }
         },
-        { threshold: 0.08, rootMargin: '0px 0px -28px 0px' }
+        { threshold: 0.12, rootMargin: '0px 0px -10% 0px' }
       );
-      for (const el of revealEls) io.observe(el);
-      revealPassed = () => {
-        const vh = window.innerHeight || 800;
-        for (const el of revealEls) {
-          if (el.classList.contains('is-visible')) continue;
-          const r = el.getBoundingClientRect();
-          if (r.top < vh * 0.96) {
-            markVisible(el);
-            io.unobserve(el);
-          }
-        }
-      };
-      revealPassed();
+      for (const el of revealEls) {
+        if (el !== pageHeroWrap) io.observe(el);
+      }
     }
+
+    syncReveals = () => {
+      const vh = window.innerHeight || 800;
+      for (const el of revealEls) {
+        if (el === pageHeroWrap || el.hidden) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) continue;
+        if (r.bottom <= 0 || (r.top <= vh * 0.90 && r.bottom > 0)) {
+          markVisible(el);
+        } else if (r.top > vh + 80) {
+          resetReveal(el);
+        }
+      }
+    };
+    syncReveals();
   }
 
   // Trigger page-hero heading entrance immediately on gallery pages
-  const pageHeroWrap = document.querySelector('.page-hero .wrap');
   if (pageHeroWrap) {
     requestAnimationFrame(() => requestAnimationFrame(() => markVisible(pageHeroWrap)));
   }

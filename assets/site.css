@@ -80,6 +80,7 @@
   --gutter:clamp(1.1rem,4vw,2.5rem);
   --ease:cubic-bezier(.22,1,.36,1);
   --ease-out-expo:cubic-bezier(.16,1,.3,1);
+  --ease-pop:cubic-bezier(.22,1.14,.36,1);
   --ease-dissolve:cubic-bezier(.4,0,.2,1);
   --card-glow:#cfa05e24;
   --card-glow-dark:#cfa05e36;
@@ -929,22 +930,22 @@ html.gate-open{overflow:hidden}
 .lang-card:hover .lang-name{color:var(--emerald)}
 .lang-card[lang="ar"] .lang-name{font-family:var(--ar);letter-spacing:0}
 
-/* ---------- living scroll reveal & heading choreography ---------- */
-/* Heading blocks host vertical parallax (--py) while their children stagger in */
+/* ---------- living scroll pop-in & heading choreography ---------- */
+/* Heading blocks host vertical parallax (--py) while their children pop in */
 .section-head,.timing-head,.page-hero .wrap{
   transform:translate3d(0,var(--py,0px),0);
   will-change:transform;
 }
 .js-ready :is(.section-head,.timing-head,.page-hero .wrap).reveal > *{
-  opacity:0;transform:translate3d(0,26px,0);filter:blur(3px);
-  transition:opacity .75s var(--ease-out-expo),transform .82s var(--ease-out-expo),filter .65s ease;
+  opacity:0;transform:translate3d(0,44px,0) scale(.92);filter:blur(4px);
+  transition:opacity .72s var(--ease-out-expo),transform .84s var(--ease-pop),filter .6s ease;
 }
 .js-ready :is(.section-head,.timing-head,.page-hero .wrap).reveal.is-visible > *{
-  opacity:1;transform:none;filter:none;
+  opacity:1;transform:translate3d(0,0,0) scale(1);filter:none;
 }
-.js-ready :is(.section-head,.timing-head,.page-hero .wrap).reveal.is-visible > :nth-child(2){transition-delay:95ms}
-.js-ready :is(.section-head,.timing-head,.page-hero .wrap).reveal.is-visible > :nth-child(3){transition-delay:185ms}
-.js-ready :is(.section-head,.timing-head,.page-hero .wrap).reveal.is-visible > :nth-child(4){transition-delay:265ms}
+.js-ready :is(.section-head,.timing-head,.page-hero .wrap).reveal.is-visible > :nth-child(2){transition-delay:100ms}
+.js-ready :is(.section-head,.timing-head,.page-hero .wrap).reveal.is-visible > :nth-child(3){transition-delay:200ms}
+.js-ready :is(.section-head,.timing-head,.page-hero .wrap).reveal.is-visible > :nth-child(4){transition-delay:290ms}
 .js-ready :is(.section-head,.timing-head,.page-hero .wrap).reveal .eyebrow::before,
 .js-ready .section-head.center.reveal .eyebrow::after{
   transform:scaleX(0);transform-origin:center;
@@ -953,16 +954,16 @@ html.gate-open{overflow:hidden}
 .js-ready :is(.section-head,.timing-head,.page-hero .wrap).reveal.is-visible .eyebrow::before,
 .js-ready .section-head.center.reveal.is-visible .eyebrow::after{transform:scaleX(1)}
 
-/* Standard reveal cards & items (no conflict with heading parallax) */
+/* Standard reveal articles, cards & items (no conflict with heading parallax) */
 .js-ready .reveal:not(.section-head):not(.timing-head):not(.wrap){
-  opacity:0;transform:translate3d(0,26px,0) scale(.985);
-  transition:opacity .7s var(--ease-out-expo),transform .78s var(--ease-out-expo);
+  opacity:0;transform:translate3d(0,52px,0) scale(.91);
+  transition:opacity .68s var(--ease-out-expo),transform .8s var(--ease-pop);
 }
 .js-ready .reveal:not(.section-head):not(.timing-head):not(.wrap):not(.is-settled){
   transition-delay:var(--stagger,0ms);
 }
 .js-ready .reveal:not(.section-head):not(.timing-head):not(.wrap).is-visible{
-  opacity:1;transform:none;
+  opacity:1;transform:translate3d(0,0,0) scale(1);
 }
 /* Once settled, card hover/press transitions stay instant (zero stagger delay) */
 .js-ready .benefit-card.is-settled{transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .25s ease}
@@ -973,16 +974,22 @@ html.gate-open{overflow:hidden}
 .js-ready .teaser-tile.is-settled{transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .25s ease}
 .js-ready .svc-pill.is-settled{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s var(--ease),box-shadow .2s ease}
 
-/* Cascade text inside each service showcase card */
+/* Cascade media & text inside each service showcase card */
+.js-ready .service-showcase.reveal .svc-media{
+  opacity:0;transform:translate3d(0,28px,0) scale(.92);
+  transition:opacity .7s var(--ease-out-expo),transform .82s var(--ease-pop);
+}
+.js-ready .service-showcase.reveal.is-visible .svc-media{opacity:1;transform:none}
 .js-ready .service-showcase.reveal .svc-body > *{
-  opacity:0;transform:translate3d(0,18px,0);
-  transition:opacity .68s var(--ease-out-expo),transform .74s var(--ease-out-expo);
+  opacity:0;transform:translate3d(0,30px,0) scale(.95);
+  transition:opacity .66s var(--ease-out-expo),transform .78s var(--ease-pop);
 }
 .js-ready .service-showcase.reveal.is-visible .svc-body > *{opacity:1;transform:none}
-.js-ready .service-showcase.reveal.is-visible .svc-body > :nth-child(2){transition-delay:80ms}
-.js-ready .service-showcase.reveal.is-visible .svc-body > :nth-child(3){transition-delay:145ms}
-.js-ready .service-showcase.reveal.is-visible .svc-body > :nth-child(4){transition-delay:210ms}
-.js-ready .service-showcase.reveal.is-visible .svc-body > :nth-child(5){transition-delay:275ms}
+.js-ready .service-showcase.reveal.is-visible .svc-body > :nth-child(1){transition-delay:70ms}
+.js-ready .service-showcase.reveal.is-visible .svc-body > :nth-child(2){transition-delay:140ms}
+.js-ready .service-showcase.reveal.is-visible .svc-body > :nth-child(3){transition-delay:210ms}
+.js-ready .service-showcase.reveal.is-visible .svc-body > :nth-child(4){transition-delay:280ms}
+.js-ready .service-showcase.reveal.is-visible .svc-body > :nth-child(5){transition-delay:350ms}
 
 /* ---------- RTL (Arabic) ---------- */
 html[dir="rtl"] body{font-family:var(--ar)}
@@ -1003,24 +1010,4 @@ html[dir="rtl"] h2{line-height:1.28}
   .lang-card-primary{padding:.8rem 1rem}
 }
 
-/* ---------- reduced motion ---------- */
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .hero-slides .slide,.hero-slides .slide.is-kb{animation:none !important;transform:none !important;transition:opacity .2s ease !important}
-  .hero-slides .slide.is-prev{opacity:0 !important}
-  html:not(.js-ready) .hero-slides .slide{animation-name:heroSwitch !important;animation-timing-function:linear !important}
-  html:not(.js-ready) .hero-slides .s1{animation-delay:0s}
-  html:not(.js-ready) .hero-slides .s2{animation-delay:3s}
-  html:not(.js-ready) .hero-slides .s3{animation-delay:6s}
-  html:not(.js-ready) .hero-slides .s4{animation-delay:9s}
-  html:not(.js-ready) .hero-slides .s5{animation-delay:12s}
-  html:not(.js-ready) .hero-slides .s6{animation-delay:15s}
-  html:not(.js-ready) .hero-slides .s7{animation-delay:18s}
-  .hero-badge-dot,.hero-dot.is-active span,.wa-float::before,.gallery-card.is-filtering-in,.language[open] nav{animation:none !important}
-  .hero-dot.is-active span{transform:scaleX(1)}
-  [data-parallax],.hero-slides,.hero-inner,.section-head,.timing-head,.page-hero .wrap,.svc-media img,.timing-media img{transform:none !important;opacity:1 !important}
-  .js-ready .reveal,.js-ready .reveal > *,.js-ready .hero-inner > *,.js-ready .service-showcase .svc-body > *,.js-ready .reveal .eyebrow::before,.js-ready .reveal .eyebrow::after{
-    opacity:1 !important;transform:none !important;filter:none !important;transition:none !important;
-  }
-  .btn,.btn::after,.brand,.brand-mark,.nav-full a::after,.benefit-card,.benefit-icon,.step-card,.step-num,.service-showcase,.svc-media img,.timing-media img,.video-card,.teaser-tile,.teaser-tile img,.teaser-caption,.gallery-card,.gallery-trigger img,.lightbox,.lb-stage,.lb-stage img,.lang-gate,.lang-gate-panel,.lang-card,.lang-card-primary,.lang-flag,.wa-float,.to-top,.svc-pill,.filter-pill{transition:none !important}
-}
+/* Intentionally keeps pop-in & crossfade motion active across all OS animation settings */
