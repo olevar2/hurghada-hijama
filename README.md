@@ -19,6 +19,8 @@
 - `assets/hero-1.webp` إلى `assets/hero-7.webp` — سبع صور رئيسية تتحرك تلقائيًا كل 3 ثوانٍ.
 - `assets/svc-hijama.webp`، `svc-spine.webp`، `svc-massage.webp`، `svc-leech.webp`، `svc-fasd.webp` — صور الخدمات الخمس.
 - `assets/hero-cups.webp` — صورة قسم أفضل الأوقات.
+- `assets/video-en.webp`، `assets/video-de.webp` — صور غلاف الفيديوهين الأجنبيين (إنجليزي وألماني) في الرئيسية.
+- `assets/gallery/gallery-01.webp` إلى `gallery-12.webp` — صور ألبوم الصور (`/gallery/` وفي كل اللغات السبع). لإضافة صور جديدة مستقبلًا ضعها بصيغة WebP داخل `assets/gallery/` وأضف بياناتها ووصفها في الألبوم.
 - `assets/flag-*.svg` — أعلام اللغات السبع (`en`, `ar`, `de`, `ru`, `pl`, `fr`, `it`).
 - `assets/brand-mark.svg`، `brand-mark-light.svg`، `og-image.png`، `apple-touch-icon.png`، `favicon-32.png` — الهوية البصرية الجديدة (زمردي ساحلي وذهبي دافئ).
 
