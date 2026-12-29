@@ -20,7 +20,7 @@
 - `assets/svc-hijama.webp`، `svc-spine.webp`، `svc-massage.webp`، `svc-leech.webp`، `svc-fasd.webp` — صور الخدمات الخمس.
 - `assets/hero-cups.webp` — صورة قسم أفضل الأوقات.
 - `assets/flag-*.svg` — أعلام اللغات السبع (`en`, `ar`, `de`, `ru`, `pl`, `fr`, `it`).
-- `assets/site-lockup.webp`، `og-image.png`، `apple-touch-icon.png`، `favicon-32.png` — الهوية البصرية.
+- `assets/brand-mark.svg`، `brand-mark-light.svg`، `og-image.png`، `apple-touch-icon.png`، `favicon-32.png` — الهوية البصرية الجديدة (زمردي ساحلي وذهبي دافئ).
 
 ## قواعد ثابتة
 1. أي تعديل نصي يُطبّق على **السبع صفحات** عبر `build_site.mjs` أو بتحديث متسق لجميع اللغات.
