@@ -61,13 +61,14 @@
       </details>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 </header>
 
 <main id="main">
   <section class="hero">
-    <div class="hero-slides"><img class="slide s1" src="/assets/hero-1.webp" alt="" width="1080" height="1440" loading="eager" decoding="async" fetchpriority="high"><img class="slide s2" src="/assets/hero-2.webp" alt="" width="1280" height="720" loading="eager" decoding="async"><img class="slide s3" src="/assets/hero-3.webp" alt="" width="1214" height="1295" loading="eager" decoding="async"><img class="slide s4" src="/assets/hero-4.webp" alt="" width="1086" height="1448" loading="eager" decoding="async"><img class="slide s5" src="/assets/hero-5.webp" alt="" width="1280" height="720" loading="eager" decoding="async"><img class="slide s6" src="/assets/hero-6.webp" alt="" width="715" height="536" loading="eager" decoding="async"><img class="slide s7" src="/assets/hero-7.webp" alt="" width="1280" height="720" loading="eager" decoding="async"></div>
+    <div class="hero-slides" data-parallax="hero"><img class="slide s1 is-active" src="/assets/hero-1.webp" alt="" width="1080" height="1440" loading="eager" decoding="async" fetchpriority="high"><img class="slide s2" src="/assets/hero-2.webp" alt="" width="1280" height="720" loading="eager" decoding="async"><img class="slide s3" src="/assets/hero-3.webp" alt="" width="1214" height="1295" loading="eager" decoding="async"><img class="slide s4" src="/assets/hero-4.webp" alt="" width="1086" height="1448" loading="eager" decoding="async"><img class="slide s5" src="/assets/hero-5.webp" alt="" width="1280" height="720" loading="eager" decoding="async"><img class="slide s6" src="/assets/hero-6.webp" alt="" width="715" height="536" loading="eager" decoding="async"><img class="slide s7" src="/assets/hero-7.webp" alt="" width="1280" height="720" loading="eager" decoding="async"></div>
     <div class="wrap hero-content">
-      <div class="hero-inner">
+      <div class="hero-inner" data-parallax="hero-copy">
         <span class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span>الغردقة · البحر الأحمر، مصر</span>
         <h1>شفاءٌ أصيل.<br><em>على ساحل البحر الأحمر.</em></h1>
         <p class="lede">حجامة احترافية، رد وتقويم فقرات، تدليك علاجي، علاج بدودة العلق، وفصد تقليدي في مكان هادئ ومعقم بالكامل.</p>
@@ -75,7 +76,10 @@
           <a class="btn btn-gold" href="https://wa.me/201142499399?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%20%D9%84%D8%AF%D9%89%20%D8%AD%D8%AC%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D8%BA%D8%B1%D8%AF%D9%82%D8%A9."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.25.7-1.45 1.34-2 1.42-.51.08-1.17.11-1.88-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/></svg><span>احجز عبر واتساب</span></a>
           <a class="btn btn-ghost-light" href="#services"><span>استكشف الخدمات</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
-        <p class="hero-caption">جلسات حقيقية في الغردقة وعلى ساحل البحر الأحمر</p>
+        <div class="hero-foot">
+          <p class="hero-caption">جلسات حقيقية في الغردقة وعلى ساحل البحر الأحمر</p>
+          <div class="hero-dots" role="group" aria-label="جلسات حقيقية في الغردقة وعلى ساحل البحر الأحمر"><button class="hero-dot is-active" type="button" data-slide="0" aria-label="1 / 7" aria-current="true"><span></span></button><button class="hero-dot" type="button" data-slide="1" aria-label="2 / 7"><span></span></button><button class="hero-dot" type="button" data-slide="2" aria-label="3 / 7"><span></span></button><button class="hero-dot" type="button" data-slide="3" aria-label="4 / 7"><span></span></button><button class="hero-dot" type="button" data-slide="4" aria-label="5 / 7"><span></span></button><button class="hero-dot" type="button" data-slide="5" aria-label="6 / 7"><span></span></button><button class="hero-dot" type="button" data-slide="6" aria-label="7 / 7"><span></span></button></div>
+        </div>
       </div>
     </div>
   </section>
@@ -83,17 +87,17 @@
   <div class="trust-section">
     <div class="wrap">
       <div class="trust-bar">
-      <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div class="trust-copy"><strong>تعقيم كامل واستخدام مرة واحدة</strong><span class="trust-sub">كؤوس وأدوات جديدة ومغلفة لكل ضيف</span></div></div>
-      <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span><div class="trust-copy"><strong>خبرة وعناية متأنية</strong><span class="trust-sub">أسلوب احترافي يجمع بين الأصالة والراحة</span></div></div>
-      <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/></svg></span><div class="trust-copy"><strong>خصوصية وهدوء في الغردقة</strong><span class="trust-sub">مكان نظيف ومريح بالحجز المسبق</span></div></div>
-      <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div class="trust-copy"><strong>نرحّب بسبع لغات</strong><span class="trust-sub">EN · AR · DE · RU · PL · FR · IT</span></div></div>
+      <div class="trust-item reveal"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div class="trust-copy"><strong>تعقيم كامل واستخدام مرة واحدة</strong><span class="trust-sub">كؤوس وأدوات جديدة ومغلفة لكل ضيف</span></div></div>
+      <div class="trust-item reveal"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span><div class="trust-copy"><strong>خبرة وعناية متأنية</strong><span class="trust-sub">أسلوب احترافي يجمع بين الأصالة والراحة</span></div></div>
+      <div class="trust-item reveal"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/></svg></span><div class="trust-copy"><strong>خصوصية وهدوء في الغردقة</strong><span class="trust-sub">مكان نظيف ومريح بالحجز المسبق</span></div></div>
+      <div class="trust-item reveal"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div class="trust-copy"><strong>نرحّب بسبع لغات</strong><span class="trust-sub">EN · AR · DE · RU · PL · FR · IT</span></div></div>
       </div>
     </div>
   </div>
 
   <section class="section" id="benefits">
     <div class="wrap">
-      <div class="section-head center reveal">
+      <div class="section-head center reveal" data-parallax="heading">
         <p class="eyebrow">لماذا يختارنا ضيوفنا</p>
         <h2>فوائد شاملة للجسم والصفاء الذهني</h2>
         <p class="lede">استنادًا إلى موروث الحجامة والعلاج الطبيعي الأصيل، تُصمَّم كل جلسة لتمنحك تجددًا ونشاطًا وراحة عميقة.</p>
@@ -111,15 +115,15 @@
 
   <section class="section section-sand" id="services">
     <div class="wrap">
-      <div class="section-head center reveal">
+      <div class="section-head center reveal" data-parallax="heading">
         <p class="eyebrow">خدماتنا الخمس</p>
         <h2>أساليب تقليدية ويدوية متكاملة</h2>
         <p class="lede">تعرّف على كل أسلوب نقدّمه في الغردقة، وفوائده، وكيف يضيف لجسمك راحة وخفة وتجددًا.</p>
       </div>
-      <div class="svc-pills"><a class="svc-pill" href="#service-hijama"><span>01</span>الحجامة</a><a class="svc-pill" href="#service-spine"><span>02</span>رد الفقرات</a><a class="svc-pill" href="#service-massage"><span>03</span>التدليك العلاجي</a><a class="svc-pill" href="#service-leech"><span>04</span>دودة العلق</a><a class="svc-pill" href="#service-fasd"><span>05</span>الفصد</a></div>
+      <div class="svc-pills"><a class="svc-pill reveal" href="#service-hijama"><span>01</span>الحجامة</a><a class="svc-pill reveal" href="#service-spine"><span>02</span>رد الفقرات</a><a class="svc-pill reveal" href="#service-massage"><span>03</span>التدليك العلاجي</a><a class="svc-pill reveal" href="#service-leech"><span>04</span>دودة العلق</a><a class="svc-pill reveal" href="#service-fasd"><span>05</span>الفصد</a></div>
       <div class="service-list">
       <article class="service-showcase reveal" id="service-hijama">
-        <figure class="svc-media"><img src="/assets/svc-hijama.webp" alt="كؤوس حجامة شفافة على الظهر أثناء جلسة احترافية" width="1200" height="900" loading="lazy" decoding="async"><span class="svc-num-badge">01</span></figure>
+        <figure class="svc-media"><img src="/assets/svc-hijama.webp" alt="كؤوس حجامة شفافة على الظهر أثناء جلسة احترافية" width="1200" height="900" loading="lazy" decoding="async" data-parallax="media"><span class="svc-num-badge">01</span></figure>
         <div class="svc-body">
           <p class="eyebrow">السنة والممارسة الأصيلة</p>
           <h3>الحجامة (الرطبة والجافة)</h3>
@@ -134,7 +138,7 @@
         </div>
       </article>
       <article class="service-showcase reveal" id="service-spine">
-        <figure class="svc-media"><img src="/assets/svc-spine.webp" alt="أخصائي يطبّق تقويم فقرات هادئ على ظهر عميل في عيادة مضيئة" width="1200" height="900" loading="lazy" decoding="async"><span class="svc-num-badge">02</span></figure>
+        <figure class="svc-media"><img src="/assets/svc-spine.webp" alt="أخصائي يطبّق تقويم فقرات هادئ على ظهر عميل في عيادة مضيئة" width="1200" height="900" loading="lazy" decoding="async" data-parallax="media"><span class="svc-num-badge">02</span></figure>
         <div class="svc-body">
           <p class="eyebrow">العناية اليدوية بالعمود الفقري</p>
           <h3>رد وتقويم الفقرات</h3>
@@ -149,7 +153,7 @@
         </div>
       </article>
       <article class="service-showcase reveal" id="service-massage">
-        <figure class="svc-media"><img src="/assets/svc-massage.webp" alt="جلسة تدليك علاجي مريحة على الكتفين وأعلى الظهر في غرفة هادئة" width="1200" height="900" loading="lazy" decoding="async"><span class="svc-num-badge">03</span></figure>
+        <figure class="svc-media"><img src="/assets/svc-massage.webp" alt="جلسة تدليك علاجي مريحة على الكتفين وأعلى الظهر في غرفة هادئة" width="1200" height="900" loading="lazy" decoding="async" data-parallax="media"><span class="svc-num-badge">03</span></figure>
         <div class="svc-body">
           <p class="eyebrow">تجديد العضلات والأنسجة</p>
           <h3>التدليك العلاجي والاستشفائي</h3>
@@ -164,7 +168,7 @@
         </div>
       </article>
       <article class="service-showcase reveal" id="service-leech">
-        <figure class="svc-media"><img src="/assets/svc-leech.webp" alt="علق طبي نظيف داخل إناء زجاجي معقّم على صينية معدنية بجانب شاش أبيض" width="1200" height="900" loading="lazy" decoding="async"><span class="svc-num-badge">04</span></figure>
+        <figure class="svc-media"><img src="/assets/svc-leech.webp" alt="علق طبي نظيف داخل إناء زجاجي معقّم على صينية معدنية بجانب شاش أبيض" width="1200" height="900" loading="lazy" decoding="async" data-parallax="media"><span class="svc-num-badge">04</span></figure>
         <div class="svc-body">
           <p class="eyebrow">العلاج الطبيعي المتوارث</p>
           <h3>العلاج بدودة العلق</h3>
@@ -179,7 +183,7 @@
         </div>
       </article>
       <article class="service-showcase reveal" id="service-fasd">
-        <figure class="svc-media"><img src="/assets/svc-fasd.webp" alt="صينية تجهيز معقّمة بأدوات مغلّفة وزجاجة زيت وكؤوس زجاجية تحت ضوء طبيعي" width="1200" height="900" loading="lazy" decoding="async"><span class="svc-num-badge">05</span></figure>
+        <figure class="svc-media"><img src="/assets/svc-fasd.webp" alt="صينية تجهيز معقّمة بأدوات مغلّفة وزجاجة زيت وكؤوس زجاجية تحت ضوء طبيعي" width="1200" height="900" loading="lazy" decoding="async" data-parallax="media"><span class="svc-num-badge">05</span></figure>
         <div class="svc-body">
           <p class="eyebrow">الموروث العربي الأصيل</p>
           <h3>العلاج بالفصد التقليدي</h3>
@@ -199,7 +203,7 @@
 
   <section class="section" id="process">
     <div class="wrap">
-      <div class="section-head center reveal">
+      <div class="section-head center reveal" data-parallax="heading">
         <p class="eyebrow">رحلة جلستك</p>
         <h2>أربع خطوات هادئة نحو التجدد</h2>
         <p class="lede">من أول رسالة واتساب وحتى نصائح ما بعد الجلسة، صُمّمت زيارتك لتكون مريحة وخاصة ومتأنية.</p>
@@ -215,7 +219,7 @@
 
   <section class="section section-sand" id="videos">
     <div class="wrap">
-      <div class="section-head center reveal">
+      <div class="section-head center reveal" data-parallax="heading">
         <p class="eyebrow">شاهد وتعرّف</p>
         <h2>الحجامة بشرح مختصين دوليين</h2>
         <p class="lede">فيديوهان أجنبيان مستقلان، أحدهما بالإنجليزية والآخر بالألمانية، يوضحان كيف تدعم الحجامة الراحة والدورة الدموية واستشفاء العضلات.</p>
@@ -256,16 +260,16 @@
 
   <section class="section" id="gallery">
     <div class="wrap">
-      <div class="section-head center reveal">
+      <div class="section-head center reveal" data-parallax="heading">
         <p class="eyebrow">ألبوم الصور</p>
         <h2>لقطات من جلساتنا وفي الغردقة</h2>
         <p class="lede">تصفح صورًا حقيقية من جلسات الحجامة، ولحظات ساحلية على البحر الأحمر، وتجهيز الأدوات المعقمة.</p>
       </div>
       <div class="gallery-teaser-grid">
-        <a class="teaser-tile reveal" href="/ar/gallery/"><img src="/assets/gallery/gallery-01.webp" alt="جلسة غروب في الهواء الطلق" width="720" height="731" loading="lazy" decoding="async"></a>
-        <a class="teaser-tile reveal" href="/ar/gallery/"><img src="/assets/gallery/gallery-02.webp" alt="راحة بعد الجلسة على اللاجون" width="720" height="960" loading="lazy" decoding="async"></a>
-        <a class="teaser-tile reveal" href="/ar/gallery/"><img src="/assets/gallery/gallery-03.webp" alt="غرفة خاصة وهادئة" width="1080" height="608" loading="lazy" decoding="async"></a>
-        <a class="teaser-tile reveal" href="/ar/gallery/"><img src="/assets/gallery/gallery-06.webp" alt="تجهيز الأدوات المعقّمة" width="1080" height="608" loading="lazy" decoding="async"></a>
+        <a class="teaser-tile reveal" href="/ar/gallery/"><img src="/assets/gallery/gallery-01.webp" alt="جلسة غروب في الهواء الطلق" width="720" height="731" loading="lazy" decoding="async"><span class="teaser-caption">جلسة غروب في الهواء الطلق</span></a>
+        <a class="teaser-tile reveal" href="/ar/gallery/"><img src="/assets/gallery/gallery-02.webp" alt="راحة بعد الجلسة على اللاجون" width="720" height="960" loading="lazy" decoding="async"><span class="teaser-caption">راحة بعد الجلسة على اللاجون</span></a>
+        <a class="teaser-tile reveal" href="/ar/gallery/"><img src="/assets/gallery/gallery-03.webp" alt="غرفة خاصة وهادئة" width="1080" height="608" loading="lazy" decoding="async"><span class="teaser-caption">غرفة خاصة وهادئة</span></a>
+        <a class="teaser-tile reveal" href="/ar/gallery/"><img src="/assets/gallery/gallery-06.webp" alt="تجهيز الأدوات المعقّمة" width="1080" height="608" loading="lazy" decoding="async"><span class="teaser-caption">تجهيز الأدوات المعقّمة</span></a>
       </div>
       <div class="gallery-teaser-cta reveal">
         <a class="btn btn-emerald" href="/ar/gallery/"><span>افتح ألبوم الصور (12 صورة)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
@@ -276,9 +280,11 @@
   <section class="section section-emerald" id="timing">
     <div class="wrap timing-split">
       <div>
-        <p class="eyebrow">الأوقات والتحضير</p>
-        <h2>أفضل الأوقات لجلسة الحجامة</h2>
-        <p class="lede">يفضّل كثير من الضيوف اختيار أيام السنة الهجرية أو تنسيق جلساتهم مع أوقات السفر أو التمرين الرياضي.</p>
+        <div class="timing-head reveal" data-parallax="heading">
+          <p class="eyebrow">الأوقات والتحضير</p>
+          <h2>أفضل الأوقات لجلسة الحجامة</h2>
+          <p class="lede">يفضّل كثير من الضيوف اختيار أيام السنة الهجرية أو تنسيق جلساتهم مع أوقات السفر أو التمرين الرياضي.</p>
+        </div>
         <div class="timing-cards">
           <div class="timing-card reveal"><span class="timing-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><div><h3>أيام السنة (17 و19 و21)</h3><p>اتباعًا للهدي النبوي، تُفضَّل هذه الأيام الفردية من الشهر الهجري لجلسات العناية الوقائية والتجديد.</p></div></div>
           <div class="timing-card reveal"><span class="timing-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><div><h3>في أي وقت تحتاج فيه للتجدد</h3><p>يمكن حجز جلسات الاستشفاء العضلي وتخفيف التيبّس والاسترخاء في أي يوم من الشهر بكل مرونة.</p></div></div>
@@ -286,7 +292,7 @@
         </div>
       </div>
       <figure class="timing-media reveal">
-        <img src="/assets/hero-cups.webp" alt="كؤوس حجامة زجاجية نظيفة مرتبة بعناية على صينية ذهبية" width="1100" height="1304" loading="lazy" decoding="async">
+        <img src="/assets/hero-cups.webp" alt="كؤوس حجامة زجاجية نظيفة مرتبة بعناية على صينية ذهبية" width="1100" height="1304" loading="lazy" decoding="async" data-parallax="media">
       </figure>
     </div>
   </section>
@@ -294,16 +300,16 @@
   <section class="section" id="faq">
     <div class="wrap">
       <div class="faq-inner">
-        <div class="section-head center reveal">
+        <div class="section-head center reveal" data-parallax="heading">
           <p class="eyebrow">إجابات واضحة</p>
           <h2>الأسئلة الشائعة</h2>
         </div>
         <div class="faq-list">
-          <details><summary>كم تستغرق مدة الجلسة عادةً؟<span class="faq-plus" aria-hidden="true">+</span></summary><p>تستغرق الجلسة بين 40 و60 دقيقة تقريبًا، شاملةً الاستشارة الأولية والتهيئة والجلسة نفسها ونصائح ما بعدها.</p></details>
-        <details><summary>ما الفرق بين الحجامة الجافة والرطبة؟<span class="faq-plus" aria-hidden="true">+</span></summary><p>تعتمد الجافة على الشفط اللطيف لإرخاء العضلات وتنشيط الدم، بينما تجمع الرطبة بين الشفط والعناية السطحية الدقيقة على مواضع تقليدية لمزيد من التجديد والخفة.</p></details>
-        <details><summary>هل جميع الأدوات والكؤوس تُستخدم مرة واحدة؟<span class="faq-plus" aria-hidden="true">+</span></summary><p>نعم بالتأكيد. جميع الكؤوس والقفازات والشاش والمستلزمات جديدة ومغلقة وتُستخدم لضيف واحد فقط ثم يُتخلّص منها فور انتهاء الجلسة.</p></details>
-        <details><summary>هل يمكن الجمع بين الحجامة والتدليك أو رد الفقرات؟<span class="faq-plus" aria-hidden="true">+</span></summary><p>نعم، يفضّل كثير من الضيوف الجمع بين التدليك العلاجي أو تقويم الفقرات والحجامة لنتائج أعمق وشعور أطول بالراحة.</p></details>
-        <details><summary>كيف أحجز موعدًا في الغردقة؟<span class="faq-plus" aria-hidden="true">+</span></summary><p>تواصل معنا مباشرةً عبر واتساب أو اتصل على الرقم +201142499399. نرد بسرعة باللغة العربية أو الإنجليزية أو الألمانية أو الروسية أو البولندية أو الفرنسية أو الإيطالية.</p></details>
+          <details class="reveal"><summary>كم تستغرق مدة الجلسة عادةً؟<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-panel"><p>تستغرق الجلسة بين 40 و60 دقيقة تقريبًا، شاملةً الاستشارة الأولية والتهيئة والجلسة نفسها ونصائح ما بعدها.</p></div></details>
+        <details class="reveal"><summary>ما الفرق بين الحجامة الجافة والرطبة؟<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-panel"><p>تعتمد الجافة على الشفط اللطيف لإرخاء العضلات وتنشيط الدم، بينما تجمع الرطبة بين الشفط والعناية السطحية الدقيقة على مواضع تقليدية لمزيد من التجديد والخفة.</p></div></details>
+        <details class="reveal"><summary>هل جميع الأدوات والكؤوس تُستخدم مرة واحدة؟<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-panel"><p>نعم بالتأكيد. جميع الكؤوس والقفازات والشاش والمستلزمات جديدة ومغلقة وتُستخدم لضيف واحد فقط ثم يُتخلّص منها فور انتهاء الجلسة.</p></div></details>
+        <details class="reveal"><summary>هل يمكن الجمع بين الحجامة والتدليك أو رد الفقرات؟<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-panel"><p>نعم، يفضّل كثير من الضيوف الجمع بين التدليك العلاجي أو تقويم الفقرات والحجامة لنتائج أعمق وشعور أطول بالراحة.</p></div></details>
+        <details class="reveal"><summary>كيف أحجز موعدًا في الغردقة؟<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-panel"><p>تواصل معنا مباشرةً عبر واتساب أو اتصل على الرقم +201142499399. نرد بسرعة باللغة العربية أو الإنجليزية أو الألمانية أو الروسية أو البولندية أو الفرنسية أو الإيطالية.</p></div></details>
         </div>
       </div>
     </div>
@@ -327,7 +333,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div>
+    <div class="reveal">
       <div class="foot-brand-row">
         <img class="brand-mark" src="/assets/brand-mark-light.svg" alt="" width="44" height="44" loading="lazy">
         <div>
@@ -337,11 +343,11 @@
       </div>
       <p class="foot-desc">حجامة تقليدية، رد فقرات، تدليك علاجي، علاج بدودة العلق، وفصد في بيئة هادئة ونظيفة بالغردقة.</p>
     </div>
-    <nav class="foot-col" aria-label="الخدمات">
+    <nav class="foot-col reveal" aria-label="الخدمات">
       <p class="foot-h">الخدمات</p>
       <a href="#service-hijama">الحجامة</a><a href="#service-spine">رد الفقرات</a><a href="#service-massage">التدليك العلاجي</a><a href="#service-leech">دودة العلق</a><a href="#service-fasd">الفصد</a>
     </nav>
-    <nav class="foot-col" aria-label="اكتشف">
+    <nav class="foot-col reveal" aria-label="اكتشف">
       <p class="foot-h">اكتشف</p>
       <a href="#benefits">الفوائد</a>
       <a href="#videos">فيديوهات</a>
@@ -350,13 +356,13 @@
       <a href="#timing">أفضل الأوقات</a>
       <a href="#faq">أسئلة شائعة</a>
     </nav>
-    <nav class="foot-col" aria-label="التواصل">
+    <nav class="foot-col reveal" aria-label="التواصل">
       <p class="foot-h">التواصل</p>
       <a href="https://wa.me/201142499399?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%20%D9%84%D8%AF%D9%89%20%D8%AD%D8%AC%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D8%BA%D8%B1%D8%AF%D9%82%D8%A9.">WhatsApp</a>
       <a href="tel:+201142499399"><bdi>+201142499399</bdi></a>
       <a href="#contact">احجز الآن</a>
     </nav>
-    <nav class="foot-col" aria-label="اللغات">
+    <nav class="foot-col reveal" aria-label="اللغات">
       <p class="foot-h">اللغات</p>
       <a href="/" lang="en" hreflang="en">English</a><a href="/ar/" lang="ar" hreflang="ar" aria-current="page">العربية</a><a href="/de/" lang="de" hreflang="de">Deutsch</a><a href="/ru/" lang="ru" hreflang="ru">Русский</a><a href="/pl/" lang="pl" hreflang="pl">Polski</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/it/" lang="it" hreflang="it">Italiano</a>
     </nav>
@@ -368,6 +374,7 @@
 </footer>
 
 <a class="wa-float" href="https://wa.me/201142499399?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%20%D9%84%D8%AF%D9%89%20%D8%AD%D8%AC%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D8%BA%D8%B1%D8%AF%D9%82%D8%A9." aria-label="تواصل عبر واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.25.7-1.45 1.34-2 1.42-.51.08-1.17.11-1.88-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/></svg></a>
+<button class="to-top" type="button" aria-label="العودة للأعلى" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
 
 </body>
 </html>

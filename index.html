@@ -61,13 +61,14 @@
       </details>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 </header>
 
 <main id="main">
   <section class="hero">
-    <div class="hero-slides"><img class="slide s1" src="/assets/hero-1.webp" alt="" width="1080" height="1440" loading="eager" decoding="async" fetchpriority="high"><img class="slide s2" src="/assets/hero-2.webp" alt="" width="1280" height="720" loading="eager" decoding="async"><img class="slide s3" src="/assets/hero-3.webp" alt="" width="1214" height="1295" loading="eager" decoding="async"><img class="slide s4" src="/assets/hero-4.webp" alt="" width="1086" height="1448" loading="eager" decoding="async"><img class="slide s5" src="/assets/hero-5.webp" alt="" width="1280" height="720" loading="eager" decoding="async"><img class="slide s6" src="/assets/hero-6.webp" alt="" width="715" height="536" loading="eager" decoding="async"><img class="slide s7" src="/assets/hero-7.webp" alt="" width="1280" height="720" loading="eager" decoding="async"></div>
+    <div class="hero-slides" data-parallax="hero"><img class="slide s1 is-active" src="/assets/hero-1.webp" alt="" width="1080" height="1440" loading="eager" decoding="async" fetchpriority="high"><img class="slide s2" src="/assets/hero-2.webp" alt="" width="1280" height="720" loading="eager" decoding="async"><img class="slide s3" src="/assets/hero-3.webp" alt="" width="1214" height="1295" loading="eager" decoding="async"><img class="slide s4" src="/assets/hero-4.webp" alt="" width="1086" height="1448" loading="eager" decoding="async"><img class="slide s5" src="/assets/hero-5.webp" alt="" width="1280" height="720" loading="eager" decoding="async"><img class="slide s6" src="/assets/hero-6.webp" alt="" width="715" height="536" loading="eager" decoding="async"><img class="slide s7" src="/assets/hero-7.webp" alt="" width="1280" height="720" loading="eager" decoding="async"></div>
     <div class="wrap hero-content">
-      <div class="hero-inner">
+      <div class="hero-inner" data-parallax="hero-copy">
         <span class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span>Hurghada · Red Sea, Egypt</span>
         <h1>Ancient Healing.<br><em>Refined by the Red Sea.</em></h1>
         <p class="lede">Personalised Hijama cupping, spinal alignment, therapeutic massage, leech therapy, and traditional fasd in a calm, spotless setting.</p>
@@ -75,7 +76,10 @@
           <a class="btn btn-gold" href="https://wa.me/201142499399?text=Hello%2C%20I%20would%20like%20to%20book%20a%20session%20at%20Hurghada%20Hijama."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.25.7-1.45 1.34-2 1.42-.51.08-1.17.11-1.88-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/></svg><span>Book on WhatsApp</span></a>
           <a class="btn btn-ghost-light" href="#services"><span>Explore Therapies</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
-        <p class="hero-caption">Real sessions in Hurghada and on the Red Sea coast</p>
+        <div class="hero-foot">
+          <p class="hero-caption">Real sessions in Hurghada and on the Red Sea coast</p>
+          <div class="hero-dots" role="group" aria-label="Real sessions in Hurghada and on the Red Sea coast"><button class="hero-dot is-active" type="button" data-slide="0" aria-label="1 / 7" aria-current="true"><span></span></button><button class="hero-dot" type="button" data-slide="1" aria-label="2 / 7"><span></span></button><button class="hero-dot" type="button" data-slide="2" aria-label="3 / 7"><span></span></button><button class="hero-dot" type="button" data-slide="3" aria-label="4 / 7"><span></span></button><button class="hero-dot" type="button" data-slide="4" aria-label="5 / 7"><span></span></button><button class="hero-dot" type="button" data-slide="5" aria-label="6 / 7"><span></span></button><button class="hero-dot" type="button" data-slide="6" aria-label="7 / 7"><span></span></button></div>
+        </div>
       </div>
     </div>
   </section>
@@ -83,17 +87,17 @@
   <div class="trust-section">
     <div class="wrap">
       <div class="trust-bar">
-      <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div class="trust-copy"><strong>100% Sterile Single-Use</strong><span class="trust-sub">Fresh sealed cups and tools for every guest</span></div></div>
-      <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span><div class="trust-copy"><strong>Dedicated Specialist</strong><span class="trust-sub">Calm, attentive traditional &amp; manual care</span></div></div>
-      <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/></svg></span><div class="trust-copy"><strong>Private Hurghada Sanctuary</strong><span class="trust-sub">Clean, comfortable setting by appointment</span></div></div>
-      <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div class="trust-copy"><strong>7 Languages Welcomed</strong><span class="trust-sub">EN · AR · DE · RU · PL · FR · IT</span></div></div>
+      <div class="trust-item reveal"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div class="trust-copy"><strong>100% Sterile Single-Use</strong><span class="trust-sub">Fresh sealed cups and tools for every guest</span></div></div>
+      <div class="trust-item reveal"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span><div class="trust-copy"><strong>Dedicated Specialist</strong><span class="trust-sub">Calm, attentive traditional &amp; manual care</span></div></div>
+      <div class="trust-item reveal"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/></svg></span><div class="trust-copy"><strong>Private Hurghada Sanctuary</strong><span class="trust-sub">Clean, comfortable setting by appointment</span></div></div>
+      <div class="trust-item reveal"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div class="trust-copy"><strong>7 Languages Welcomed</strong><span class="trust-sub">EN · AR · DE · RU · PL · FR · IT</span></div></div>
       </div>
     </div>
   </div>
 
   <section class="section" id="benefits">
     <div class="wrap">
-      <div class="section-head center reveal">
+      <div class="section-head center reveal" data-parallax="heading">
         <p class="eyebrow">Why Guests Choose Us</p>
         <h2>Holistic Benefits for Body &amp; Mind</h2>
         <p class="lede">Drawing on centuries-old prophetic and traditional wellness practices, every session is tailored to support renewal, balance, and deep physical comfort.</p>
@@ -111,15 +115,15 @@
 
   <section class="section section-sand" id="services">
     <div class="wrap">
-      <div class="section-head center reveal">
+      <div class="section-head center reveal" data-parallax="heading">
         <p class="eyebrow">Our Five Therapies</p>
         <h2>Tailored Traditional &amp; Manual Care</h2>
         <p class="lede">Explore every practice we offer in Hurghada, its benefits, and how it supports your comfort and recovery.</p>
       </div>
-      <div class="svc-pills"><a class="svc-pill" href="#service-hijama"><span>01</span>Hijama</a><a class="svc-pill" href="#service-spine"><span>02</span>Spine Alignment</a><a class="svc-pill" href="#service-massage"><span>03</span>Massage</a><a class="svc-pill" href="#service-leech"><span>04</span>Leech Therapy</a><a class="svc-pill" href="#service-fasd"><span>05</span>Fasd</a></div>
+      <div class="svc-pills"><a class="svc-pill reveal" href="#service-hijama"><span>01</span>Hijama</a><a class="svc-pill reveal" href="#service-spine"><span>02</span>Spine Alignment</a><a class="svc-pill reveal" href="#service-massage"><span>03</span>Massage</a><a class="svc-pill reveal" href="#service-leech"><span>04</span>Leech Therapy</a><a class="svc-pill reveal" href="#service-fasd"><span>05</span>Fasd</a></div>
       <div class="service-list">
       <article class="service-showcase reveal" id="service-hijama">
-        <figure class="svc-media"><img src="/assets/svc-hijama.webp" alt="Clear glass hijama cupping therapy cups placed gently on a back" width="1200" height="900" loading="lazy" decoding="async"><span class="svc-num-badge">01</span></figure>
+        <figure class="svc-media"><img src="/assets/svc-hijama.webp" alt="Clear glass hijama cupping therapy cups placed gently on a back" width="1200" height="900" loading="lazy" decoding="async" data-parallax="media"><span class="svc-num-badge">01</span></figure>
         <div class="svc-body">
           <p class="eyebrow">Prophetic &amp; Classic Practice</p>
           <h3>Hijama (Wet &amp; Dry Cupping)</h3>
@@ -134,7 +138,7 @@
         </div>
       </article>
       <article class="service-showcase reveal" id="service-spine">
-        <figure class="svc-media"><img src="/assets/svc-spine.webp" alt="Male manual therapist performing gentle spinal alignment on a male client" width="1200" height="900" loading="lazy" decoding="async"><span class="svc-num-badge">02</span></figure>
+        <figure class="svc-media"><img src="/assets/svc-spine.webp" alt="Male manual therapist performing gentle spinal alignment on a male client" width="1200" height="900" loading="lazy" decoding="async" data-parallax="media"><span class="svc-num-badge">02</span></figure>
         <div class="svc-body">
           <p class="eyebrow">Manual Joint Care</p>
           <h3>Spinal Adjustment &amp; Alignment</h3>
@@ -149,7 +153,7 @@
         </div>
       </article>
       <article class="service-showcase reveal" id="service-massage">
-        <figure class="svc-media"><img src="/assets/svc-massage.webp" alt="Male massage therapist hands performing soothing upper-back massage on a male client" width="1200" height="900" loading="lazy" decoding="async"><span class="svc-num-badge">03</span></figure>
+        <figure class="svc-media"><img src="/assets/svc-massage.webp" alt="Male massage therapist hands performing soothing upper-back massage on a male client" width="1200" height="900" loading="lazy" decoding="async" data-parallax="media"><span class="svc-num-badge">03</span></figure>
         <div class="svc-body">
           <p class="eyebrow">Deep Soft-Tissue Renewal</p>
           <h3>Therapeutic &amp; Recovery Massage</h3>
@@ -164,7 +168,7 @@
         </div>
       </article>
       <article class="service-showcase reveal" id="service-leech">
-        <figure class="svc-media"><img src="/assets/svc-leech.webp" alt="Medicinal leeches inside a clean sterile glass jar on a stainless tray beside white gauze" width="1200" height="900" loading="lazy" decoding="async"><span class="svc-num-badge">04</span></figure>
+        <figure class="svc-media"><img src="/assets/svc-leech.webp" alt="Medicinal leeches inside a clean sterile glass jar on a stainless tray beside white gauze" width="1200" height="900" loading="lazy" decoding="async" data-parallax="media"><span class="svc-num-badge">04</span></figure>
         <div class="svc-body">
           <p class="eyebrow">Hirudotherapy</p>
           <h3>Medicinal Leech Therapy</h3>
@@ -179,7 +183,7 @@
         </div>
       </article>
       <article class="service-showcase reveal" id="service-fasd">
-        <figure class="svc-media"><img src="/assets/svc-fasd.webp" alt="Sunlit sterile wellness tray with sealed single-use pouches, amber oil bottle, brass bowl, and glass cups" width="1200" height="900" loading="lazy" decoding="async"><span class="svc-num-badge">05</span></figure>
+        <figure class="svc-media"><img src="/assets/svc-fasd.webp" alt="Sunlit sterile wellness tray with sealed single-use pouches, amber oil bottle, brass bowl, and glass cups" width="1200" height="900" loading="lazy" decoding="async" data-parallax="media"><span class="svc-num-badge">05</span></figure>
         <div class="svc-body">
           <p class="eyebrow">Classical Heritage Method</p>
           <h3>Traditional Fasd Therapy</h3>
@@ -199,7 +203,7 @@
 
   <section class="section" id="process">
     <div class="wrap">
-      <div class="section-head center reveal">
+      <div class="section-head center reveal" data-parallax="heading">
         <p class="eyebrow">Your Visit</p>
         <h2>Four Calm Steps to Renewal</h2>
         <p class="lede">From your first WhatsApp message to relaxed aftercare, every visit is unhurried, private, and designed around your comfort.</p>
@@ -215,7 +219,7 @@
 
   <section class="section section-sand" id="videos">
     <div class="wrap">
-      <div class="section-head center reveal">
+      <div class="section-head center reveal" data-parallax="heading">
         <p class="eyebrow">Learn &amp; Watch</p>
         <h2>Cupping Explained by Specialists</h2>
         <p class="lede">Two independent international videos, one in English and one in German, explaining how cupping supports comfort, circulation, and muscle recovery.</p>
@@ -256,16 +260,16 @@
 
   <section class="section" id="gallery">
     <div class="wrap">
-      <div class="section-head center reveal">
+      <div class="section-head center reveal" data-parallax="heading">
         <p class="eyebrow">Photo Album</p>
         <h2>Inside Our Sessions &amp; Hurghada</h2>
         <p class="lede">Explore real cupping sessions, coastal moments by the Red Sea, and our sterile single-use preparation.</p>
       </div>
       <div class="gallery-teaser-grid">
-        <a class="teaser-tile reveal" href="/gallery/"><img src="/assets/gallery/gallery-01.webp" alt="Sunset Rooftop Session" width="720" height="731" loading="lazy" decoding="async"></a>
-        <a class="teaser-tile reveal" href="/gallery/"><img src="/assets/gallery/gallery-02.webp" alt="Red Sea Lagoon Recovery" width="720" height="960" loading="lazy" decoding="async"></a>
-        <a class="teaser-tile reveal" href="/gallery/"><img src="/assets/gallery/gallery-03.webp" alt="Private Studio Sanctuary" width="1080" height="608" loading="lazy" decoding="async"></a>
-        <a class="teaser-tile reveal" href="/gallery/"><img src="/assets/gallery/gallery-06.webp" alt="Sterile Kit Preparation" width="1080" height="608" loading="lazy" decoding="async"></a>
+        <a class="teaser-tile reveal" href="/gallery/"><img src="/assets/gallery/gallery-01.webp" alt="Sunset Rooftop Session" width="720" height="731" loading="lazy" decoding="async"><span class="teaser-caption">Sunset Rooftop Session</span></a>
+        <a class="teaser-tile reveal" href="/gallery/"><img src="/assets/gallery/gallery-02.webp" alt="Red Sea Lagoon Recovery" width="720" height="960" loading="lazy" decoding="async"><span class="teaser-caption">Red Sea Lagoon Recovery</span></a>
+        <a class="teaser-tile reveal" href="/gallery/"><img src="/assets/gallery/gallery-03.webp" alt="Private Studio Sanctuary" width="1080" height="608" loading="lazy" decoding="async"><span class="teaser-caption">Private Studio Sanctuary</span></a>
+        <a class="teaser-tile reveal" href="/gallery/"><img src="/assets/gallery/gallery-06.webp" alt="Sterile Kit Preparation" width="1080" height="608" loading="lazy" decoding="async"><span class="teaser-caption">Sterile Kit Preparation</span></a>
       </div>
       <div class="gallery-teaser-cta reveal">
         <a class="btn btn-emerald" href="/gallery/"><span>Open Photo Album (12 Photos)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
@@ -276,9 +280,11 @@
   <section class="section section-emerald" id="timing">
     <div class="wrap timing-split">
       <div>
-        <p class="eyebrow">Heritage &amp; Preparation</p>
-        <h2>Best Timing for Your Session</h2>
-        <p class="lede">Many guests align their Hijama routine with the classical lunar Sunnah calendar or schedule sessions around travel and training cycles.</p>
+        <div class="timing-head reveal" data-parallax="heading">
+          <p class="eyebrow">Heritage &amp; Preparation</p>
+          <h2>Best Timing for Your Session</h2>
+          <p class="lede">Many guests align their Hijama routine with the classical lunar Sunnah calendar or schedule sessions around travel and training cycles.</p>
+        </div>
         <div class="timing-cards">
           <div class="timing-card reveal"><span class="timing-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><div><h3>Sunnah Days (17th, 19th &amp; 21st)</h3><p>Following prophetic tradition, these odd lunar days of the Hijri month are widely preferred for preventive wellness sessions.</p></div></div>
           <div class="timing-card reveal"><span class="timing-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><div><h3>Anytime You Need Renewal</h3><p>Sessions for muscle recovery, stiffness relief, deep relaxation, or seasonal wellness can be booked comfortably any day of the month.</p></div></div>
@@ -286,7 +292,7 @@
         </div>
       </div>
       <figure class="timing-media reveal">
-        <img src="/assets/hero-cups.webp" alt="Spotless glass cupping therapy cups arranged neatly on a golden tray" width="1100" height="1304" loading="lazy" decoding="async">
+        <img src="/assets/hero-cups.webp" alt="Spotless glass cupping therapy cups arranged neatly on a golden tray" width="1100" height="1304" loading="lazy" decoding="async" data-parallax="media">
       </figure>
     </div>
   </section>
@@ -294,16 +300,16 @@
   <section class="section" id="faq">
     <div class="wrap">
       <div class="faq-inner">
-        <div class="section-head center reveal">
+        <div class="section-head center reveal" data-parallax="heading">
           <p class="eyebrow">Helpful Answers</p>
           <h2>Frequently Asked Questions</h2>
         </div>
         <div class="faq-list">
-          <details><summary>How long does a session usually take?<span class="faq-plus" aria-hidden="true">+</span></summary><p>A typical session takes between 40 and 60 minutes, including your initial consultation, unhurried therapy time, and soothing aftercare guidance.</p></details>
-        <details><summary>What is the difference between dry and wet cupping?<span class="faq-plus" aria-hidden="true">+</span></summary><p>Dry cupping uses suction alone to relax muscles and stimulate blood flow. Wet cupping (Hijama) pairs gentle suction with light, superficial care following classical points for deeper renewal and cleansing.</p></details>
-        <details><summary>Are all tools and cups single-use?<span class="faq-plus" aria-hidden="true">+</span></summary><p>Yes. Every cup, blade, glove, and gauze pad is brand-new, sealed, and disposed of immediately after your session so you can relax with total peace of mind.</p></details>
-        <details><summary>Can I combine cupping with massage or spinal alignment?<span class="faq-plus" aria-hidden="true">+</span></summary><p>Yes. Many guests pair soothing massage or gentle spinal alignment with dry or wet cupping for deeper muscular release and longer-lasting comfort.</p></details>
-        <details><summary>How do I book an appointment in Hurghada?<span class="faq-plus" aria-hidden="true">+</span></summary><p>Simply send a message on WhatsApp or call +201142499399. We respond quickly in English, Arabic, German, Russian, Polish, French, or Italian to confirm a time that suits you.</p></details>
+          <details class="reveal"><summary>How long does a session usually take?<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-panel"><p>A typical session takes between 40 and 60 minutes, including your initial consultation, unhurried therapy time, and soothing aftercare guidance.</p></div></details>
+        <details class="reveal"><summary>What is the difference between dry and wet cupping?<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-panel"><p>Dry cupping uses suction alone to relax muscles and stimulate blood flow. Wet cupping (Hijama) pairs gentle suction with light, superficial care following classical points for deeper renewal and cleansing.</p></div></details>
+        <details class="reveal"><summary>Are all tools and cups single-use?<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-panel"><p>Yes. Every cup, blade, glove, and gauze pad is brand-new, sealed, and disposed of immediately after your session so you can relax with total peace of mind.</p></div></details>
+        <details class="reveal"><summary>Can I combine cupping with massage or spinal alignment?<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-panel"><p>Yes. Many guests pair soothing massage or gentle spinal alignment with dry or wet cupping for deeper muscular release and longer-lasting comfort.</p></div></details>
+        <details class="reveal"><summary>How do I book an appointment in Hurghada?<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-panel"><p>Simply send a message on WhatsApp or call +201142499399. We respond quickly in English, Arabic, German, Russian, Polish, French, or Italian to confirm a time that suits you.</p></div></details>
         </div>
       </div>
     </div>
@@ -327,7 +333,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div>
+    <div class="reveal">
       <div class="foot-brand-row">
         <img class="brand-mark" src="/assets/brand-mark-light.svg" alt="" width="44" height="44" loading="lazy">
         <div>
@@ -337,11 +343,11 @@
       </div>
       <p class="foot-desc">Traditional Hijama cupping, manual alignment, therapeutic massage, leech therapy, and fasd in a serene Hurghada setting.</p>
     </div>
-    <nav class="foot-col" aria-label="Therapies">
+    <nav class="foot-col reveal" aria-label="Therapies">
       <p class="foot-h">Therapies</p>
       <a href="#service-hijama">Hijama</a><a href="#service-spine">Spine Alignment</a><a href="#service-massage">Massage</a><a href="#service-leech">Leech Therapy</a><a href="#service-fasd">Fasd</a>
     </nav>
-    <nav class="foot-col" aria-label="Explore">
+    <nav class="foot-col reveal" aria-label="Explore">
       <p class="foot-h">Explore</p>
       <a href="#benefits">Benefits</a>
       <a href="#videos">Videos</a>
@@ -350,13 +356,13 @@
       <a href="#timing">Best Timing</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <nav class="foot-col" aria-label="Contact">
+    <nav class="foot-col reveal" aria-label="Contact">
       <p class="foot-h">Contact</p>
       <a href="https://wa.me/201142499399?text=Hello%2C%20I%20would%20like%20to%20book%20a%20session%20at%20Hurghada%20Hijama.">WhatsApp</a>
       <a href="tel:+201142499399"><bdi>+201142499399</bdi></a>
       <a href="#contact">Book Now</a>
     </nav>
-    <nav class="foot-col" aria-label="Languages">
+    <nav class="foot-col reveal" aria-label="Languages">
       <p class="foot-h">Languages</p>
       <a href="/" lang="en" hreflang="en" aria-current="page">English</a><a href="/ar/" lang="ar" hreflang="ar">العربية</a><a href="/de/" lang="de" hreflang="de">Deutsch</a><a href="/ru/" lang="ru" hreflang="ru">Русский</a><a href="/pl/" lang="pl" hreflang="pl">Polski</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/it/" lang="it" hreflang="it">Italiano</a>
     </nav>
@@ -368,6 +374,7 @@
 </footer>
 
 <a class="wa-float" href="https://wa.me/201142499399?text=Hello%2C%20I%20would%20like%20to%20book%20a%20session%20at%20Hurghada%20Hijama." aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.25.7-1.45 1.34-2 1.42-.51.08-1.17.11-1.88-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/></svg></a>
+<button class="to-top" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
 <div class="lang-gate" id="lang-gate" role="dialog" aria-modal="true" aria-labelledby="lang-gate-title" hidden>
   <div class="lang-gate-panel" tabindex="-1">
     <button class="lang-gate-close" type="button" aria-label="Close"><span aria-hidden="true">&times;</span></button>
