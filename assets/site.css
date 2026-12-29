@@ -32,6 +32,15 @@
   --max:1120px;
   --gutter:clamp(1.15rem,4.5vw,2.75rem);
   --radius:2px;
+  --radius-md:10px;
+  --radius-lg:16px;
+  --gate-scrim:#241a1678;
+  --gate-surface:#fffbf6dc;
+  --gate-card:#fffbf6cc;
+  --gate-border:#ffffff99;
+  --gate-shadow:0 28px 70px #1b131052,0 2px 10px #1b13101a,inset 0 1px 0 #ffffffcc;
+  --gate-card-shadow:0 12px 26px #2f21191f;
+  --flag-shadow:0 3px 10px #2f211926,inset 0 0 0 1px #2f21191f;
   --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
@@ -71,8 +80,9 @@ h3{font-size:var(--fs-h3);font-weight:750;line-height:1.25;letter-spacing:-.01em
 .language summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.3rem;min-block-size:44px;padding-inline:var(--s2);font-size:var(--fs-xs);font-weight:800}
 .language summary::-webkit-details-marker{display:none}
 .language summary svg{width:16px;height:16px;flex:none}
-.language nav{position:absolute;inset-inline-end:0;top:100%;min-width:9rem;background:var(--paper);border:1px solid var(--line-2);box-shadow:0 12px 28px #2f21191f;padding:.25rem;z-index:15}
-.language nav a{display:flex;align-items:center;min-block-size:44px;padding-inline:var(--s2);text-decoration:none;font-size:var(--fs-sm)}
+.language nav{position:absolute;inset-inline-end:0;top:100%;min-width:10.5rem;background:var(--paper);border:1px solid var(--line-2);box-shadow:0 12px 28px #2f21191f;padding:.25rem;z-index:15}
+.language nav a{display:flex;align-items:center;gap:.55rem;min-block-size:44px;padding-inline:var(--s2);text-decoration:none;font-size:var(--fs-sm)}
+.lang-mini-flag{width:20px;height:14px;border-radius:2px;object-fit:cover;flex:none;box-shadow:0 0 0 1px var(--line)}
 .language nav a:hover{background:var(--paper-2)}
 .language nav a[aria-current]{font-weight:800;background:var(--paper-2)}
 @media(min-width:860px){
@@ -230,9 +240,38 @@ html[dir=rtl] .hero .lede{max-width:34ch}
   .language summary svg{display:none}
   .hero{min-height:480px}
 }
+/* ---------- language gate ---------- */
+html.gate-open{overflow:hidden}
+.lang-gate[hidden]{display:none}
+.lang-gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:var(--s4);overflow-y:auto;background:var(--gate-scrim);backdrop-filter:blur(12px) saturate(1.15);-webkit-backdrop-filter:blur(12px) saturate(1.15);opacity:0;transition:opacity .32s cubic-bezier(.22,1,.36,1)}
+.lang-gate.is-open{opacity:1}
+.lang-gate.is-closing{opacity:0;pointer-events:none;transition:opacity .22s ease}
+.lang-gate-panel{position:relative;width:min(100%,640px);margin:auto;background:var(--gate-surface);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);border:1px solid var(--gate-border);border-radius:var(--radius-lg);box-shadow:var(--gate-shadow);padding:clamp(1.6rem,4vw,2.6rem);text-align:center;transform:translateY(12px) scale(.975);transition:transform .36s cubic-bezier(.22,1,.36,1)}
+.lang-gate.is-open .lang-gate-panel{transform:none}
+.lang-gate.is-closing .lang-gate-panel{transform:translateY(6px) scale(.985);transition:transform .22s ease}
+.lang-gate-close{position:absolute;top:var(--s3);inset-inline-end:var(--s3);width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--gate-card);color:var(--ink-soft);cursor:pointer;font-size:1.25rem;line-height:1;transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+.lang-gate-close:hover{background:var(--paper);color:var(--ink);border-color:var(--clay)}
+.lang-gate-logo{width:min(190px,58%);height:auto;margin-inline:auto}
+.lang-gate-sub{font-size:var(--fs-eyebrow);font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);margin-block-start:var(--s2)}
+.lang-gate-rule{width:44px;height:2px;background:var(--clay);opacity:.5;border:0;margin:var(--s3) auto}
+.lang-gate-title{font-family:var(--serif);font-size:clamp(1.3rem,3vw,1.7rem);font-weight:400;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
+.lang-gate-ar{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;font-size:var(--fs-sm);color:var(--ink-soft);margin-block-start:.25rem}
+.lang-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);margin-block-start:var(--s4)}
+@media(min-width:560px){.lang-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}}
+.lang-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;padding:1.1rem .75rem 1rem;background:var(--gate-card);border:1px solid var(--line);border-radius:var(--radius-md);text-decoration:none;color:var(--ink);transition:transform .22s cubic-bezier(.22,1,.36,1),background-color .2s ease,border-color .2s ease,box-shadow .22s ease}
+.lang-card:hover,.lang-card:focus-visible{transform:translateY(-3px);background:var(--paper);border-color:var(--clay);box-shadow:var(--gate-card-shadow),0 0 0 1px var(--clay)}
+.lang-card:active{transform:translateY(-1px) scale(.985)}
+.lang-flag{width:64px;height:42px;border-radius:6px;overflow:hidden;flex:none;box-shadow:var(--flag-shadow);transition:transform .24s cubic-bezier(.22,1,.36,1)}
+.lang-card:hover .lang-flag,.lang-card:focus-visible .lang-flag{transform:scale(1.06)}
+.lang-flag img{width:100%;height:100%;object-fit:cover;display:block}
+.lang-name{font-size:var(--fs-base);font-weight:750;letter-spacing:-.01em;color:var(--ink);line-height:1.25;transition:color .2s ease}
+.lang-card:hover .lang-name{color:var(--clay)}
+.lang-card[lang="ar"] .lang-name{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;letter-spacing:0}
 /* ---------- motion ---------- */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero-slides .slide{animation-name:heroSwitch;animation-timing-function:linear}
   .video-play:hover .video-poster{transform:none}
+  .lang-gate,.lang-gate.is-closing,.lang-gate-panel,.lang-gate.is-closing .lang-gate-panel,.lang-card,.lang-flag{transition:none}
+  .lang-gate-panel,.lang-card:hover,.lang-card:focus-visible,.lang-card:active,.lang-card:hover .lang-flag,.lang-card:focus-visible .lang-flag{transform:none}
 }
